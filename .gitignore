@@ -19,16 +19,14 @@ ENV/
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
-# ── Data — never commit raw dataset or processed files
-data/
-data/raw/*
-data/processed/*
-data/yolo_dataset/images/
-data/yolo_dataset/labels/
-!data/**/.gitkeep
+# ── Data — never commit raw dataset, images, or processed files ──
+# Everything under data/ is a derived/machine-local artifact regenerated
+# by the src/data scripts (dataset_stats, select_subset, convert_annotations).
+/data/
 
 # ── Model Weights & Training Artifacts ──────────────
 runs/
+models/
 *.pt
 *.pth
 *.onnx
@@ -37,6 +35,7 @@ runs/
 
 # ── Outputs ─────────────────────────────────────────
 outputs/*
+exports/*
 !outputs/.gitkeep
 logs/*
 !logs/.gitkeep
@@ -60,3 +59,7 @@ desktop.ini
 .coverage
 htmlcov/
 .pytest_cache/
+
+# git
+.github/
+.gitkeep
